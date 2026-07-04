@@ -1,0 +1,10 @@
+{
+  "name": "kleine-seerose",
+  "version": "1.0.0",
+  "description": "Buchungsverwaltung Kleine Seerose",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^6.9.0",
+    "imapflow": "^1.0.164"
+  }
+}
