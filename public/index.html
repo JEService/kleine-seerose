@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bad-Zusatzreinigung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, praktisch, wie eine gute Hauswirtschafts-Checkliste – große Ziele für nasse Finger.
+   IDEA: der Fliesenspiegel im Bad – jedes Zimmer eine Fliese, die sich beim Fertigwerden füllt.
+   PICTURE: Fliesenraster aller 112 Zimmer im Kopf; darunter die Zimmerkarten als Arbeitsfläche.
+   COLOUR and TYPE: Petrol als Fläche, Weiß, Handschuh-Gelb für "ab 08:00"; Barlow Condensed für Zimmernummern.
+   LAYOUT: eine Spalte fürs Handy, Tages-Reiter, Gruppen nach Zeitfenster, max. 760px breit. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f7,#0b1416);--card:light-dark(#fff,#13201f);--ink:light-dark(#0f2124,#e6f0f0);--mute:light-dark(#5a6d70,#93a8aa);
+--line:light-dark(#dbe5e6,#22393b);--pet:light-dark(#0b5a63,#0d4a52);--pet2:light-dark(#0b5a63,#3fb3bf);--ok:light-dark(#0b7a6b,#3cc9b1);
+--okbg:light-dark(#e2f4f1,#123832);--yel:#ffc23d;--yelbg:light-dark(#fff4d6,#3a2f12);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.no,.dn{font-family:"Barlow Condensed",Barlow,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--pet);color:#fff;padding:18px max(4vw,14px) 0}
+.wrap{max-width:760px;margin:0 auto}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sub{margin:0;font-size:14px;opacity:.85}
+h1{margin:2px 0 12px;font-size:clamp(32px,7vw,44px);line-height:1.05;font-weight:700}
+.who{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:22px;min-height:44px;padding:0 14px;font-weight:600;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;background:rgba(255,255,255,.18);padding:3px;border-radius:6px}
+.tiles span{aspect-ratio:1;background:rgba(255,255,255,.12);border-radius:2px;transition:background .4s}
+.tiles span.p{background:linear-gradient(135deg,var(--yel) 50%,rgba(255,255,255,.12) 50%)}
+.tiles span.f{background:#fff}
+.sum{margin:10px 0 12px;font-size:16px}.sum b{font-size:20px}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;min-height:46px;border:0;background:transparent;color:#fff;font-weight:600;border-bottom:4px solid transparent;opacity:.75}
+.seg button.on{border-color:var(--yel);opacity:1}
+main{padding:14px max(4vw,14px) 90px}
+.planbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.planbar p{margin:0;font-size:15px;color:var(--mute)}.planbar p b{color:var(--ink)}
+.btn{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:600;background:var(--pet2);color:light-dark(#fff,#062326)}
+.btn.y{background:var(--yel);color:#2b2100}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.startrow{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:15px;color:var(--mute);flex-wrap:wrap}
+.startrow input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card);font-size:16px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.days button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;min-height:60px;text-align:center}
+.days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dn{display:block;font-size:20px;font-weight:700;line-height:1.1}.days small{font-size:13px;opacity:.8}
+.grp{margin:22px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grp h2{margin:0;font-size:24px;line-height:1.1}
+.grp .w{font-weight:700;border-radius:6px;padding:2px 8px;font-size:15px;white-space:nowrap}
+.w8{background:var(--yel);color:#2b2100}.w11{background:var(--pet2);color:light-dark(#fff,#062326)}
+.grp p{margin:0;color:var(--mute);font-size:14px;flex-basis:100%}
+.room{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.room.dn8{border-left:6px solid var(--yel)}.room.dn11{border-left:6px solid var(--pet2)}
+.rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.no{font-size:34px;font-weight:700;line-height:1}
+.meta{font-size:14px;color:var(--mute);flex:1 1 140px}
+.meta em{font-style:normal;color:var(--red);font-weight:600}
+.cnt{font-weight:600;font-size:15px;white-space:nowrap}
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.task{display:flex;align-items:center;gap:10px;min-height:58px;border:2px solid var(--line);border-radius:12px;background:transparent;text-align:left;padding:6px 10px;transition:background .2s,border-color .2s}
+.task i{flex:none;width:26px;height:26px;border:2px solid var(--mute);border-radius:7px;display:grid;place-items:center}
+.task span{font-weight:600;line-height:1.15;font-size:16px}
+.task small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.task.on{background:var(--okbg);border-color:var(--ok)}
+.task.on i{background:var(--ok);border-color:var(--ok)}
+.task.on i::after{content:"";width:7px;height:13px;border:solid light-dark(#fff,#062326);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.nrow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.nb{border:0;background:none;color:var(--pet2);font-weight:600;min-height:40px;padding:0 4px;font-size:15px}
+.note{flex:1;font-size:14px;background:var(--yelbg);border-radius:8px;padding:6px 10px;margin:0}
+.room.fin{opacity:.85}
+details{margin:18px 0 0;border-top:1px solid var(--line);padding-top:8px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:17px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:15px;background:var(--card);white-space:nowrap}
+button.chip{min-height:40px}button.chip.on{background:var(--ink);color:var(--bg)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;margin:16px 0}
+.empty h2{margin:0 0 6px;font-size:24px}.empty p{color:var(--mute);margin:0 0 14px}
+.tools{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.tools input{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+.tag{font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.info{font-size:14px;color:var(--mute);margin:10px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;max-width:92vw;z-index:9}
+#toast.s{transform:translate(-50%,0)}
+dialog{border:0;border-radius:16px;padding:20px;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,20,24,.55)}
+dialog h2{margin:0 0 8px;font-size:26px}
+dialog p{margin:0 0 12px;color:var(--mute);font-size:15px}
+dialog textarea,dialog input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px}
+.drop{display:block;border:2px dashed var(--pet2);border-radius:12px;padding:18px;text-align:center;font-weight:600;margin-bottom:10px;cursor:pointer}
+.drop input{display:block;margin:8px auto 0;max-width:100%;font-size:14px}
+.prev{background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.prev ul{margin:4px 0 0;padding-left:18px}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.err{color:var(--red)}
+.syncrow{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hd"><div><p class="sub">Pulitura · Hotel Metjendorf · Dezember</p><h1>Bad-Zusatzreinigung</h1></div>
+  <button id="who" class="who" type="button">Kürzel</button></div>
+  <div id="tiles" class="tiles" aria-hidden="true"></div>
+  <p id="sum" class="sum">Lade Stand …</p>
+  <nav class="seg"><button type="button" data-v="plan" class="on">3-Tage-Plan</button><button type="button" data-v="all">Alle Zimmer</button></nav>
+</div></header>
+<main><div class="wrap">
+  <p id="conn" class="info" hidden></p>
+  <p class="info syncrow"><span id="sync">Verbinde …</span> <button type="button" id="refresh" class="nb">Aktualisieren</button></p>
+  <section id="vPlan">
+    <div id="planBar" class="planbar"></div>
+    <label class="startrow">Planung ab <input id="start" type="date"> <button type="button" id="today" class="btn g">Heute</button></label>
+    <div id="days" class="days" role="tablist"></div>
+    <div id="dayBody"></div>
+    <div class="actions"><button type="button" id="copyDay" class="btn g">Tagesliste kopieren</button></div>
+  </section>
+  <section id="vAll" hidden>
+    <div class="tools"><input id="q" type="search" inputmode="numeric" placeholder="Zimmernummer suchen …">
+      <div class="chips" id="flt"><button type="button" class="chip on" data-f="offen">Offen</button><button type="button" class="chip" data-f="fertig">Fertig</button><button type="button" class="chip" data-f="alle">Alle</button></div></div>
+    <div id="allBody"></div>
+    <div class="actions"><button type="button" id="exp" class="btn">Liste als Excel</button><button type="button" id="copyAll" class="btn g">Stand als Text kopieren</button></div>
+  </section>
+</div></main>
+<div id="toast" role="status"></div>
+
+<dialog id="dlgPlan">
+  <h2>Belegungsplan hochladen</h2>
+  <p>Excel, CSV oder PDF mit den Spalten Zimmer, Anreise, Abreise. Ein neuer Plan ersetzt den alten für alle Geräte, abgehakte Arbeiten bleiben erhalten. Screenshots der Zeitleiste: an Claude schicken, du bekommst eine CSV zurück.</p>
+  <label class="drop">Datei wählen<input id="file" type="file" accept=".xlsx,.xls,.csv,.txt,.pdf"></label>
+  <details><summary>… oder Text einfügen</summary><textarea id="paste" rows="5" placeholder="Aus dem Hotelprogramm kopierte Liste hier einfügen"></textarea>
+  <div class="row"><button type="button" id="goPaste" class="btn g">Text auswerten</button></div></details>
+  <div id="pv"></div>
+  <div class="row"><button type="button" class="btn g" data-close>Abbrechen</button><button type="button" id="usePlan" class="btn y" hidden>Plan übernehmen</button></div>
+</dialog>
+<dialog id="dlgWho">
+  <h2>Dein Kürzel</h2><p>Wird bei jeder abgehakten Arbeit gespeichert (wie in der Spalte „Kürzel“).</p>
+  <input id="whoIn" type="text" maxlength="5" autocomplete="off" placeholder="z. B. MK">
+  <div class="row"><button type="button" class="btn g" data-close>Abbrechen</button><button type="button" id="whoOk" class="btn">Speichern</button></div>
+</dialog>
+<dialog id="dlgCode">
+  <h2>Team-Code</h2><p>Diese Liste ist mit einem Team-Code geschützt. Bitte einmal eingeben – er wird auf dem Handy gespeichert.</p>
+  <input id="codeIn" type="text" autocomplete="off">
+  <div class="row"><button type="button" id="codeOk" class="btn">OK</button></div>
+</dialog>
+<dialog id="dlgNote">
+  <h2 id="noteT">Anmerkung</h2><p>Nicht sauber zu bekommen, defekt o. Ä.</p>
+  <textarea id="noteIn" rows="4"></textarea>
+  <div class="row"><button type="button" class="btn g" data-close>Abbrechen</button><button type="button" id="noteOk" class="btn">Speichern</button></div>
+</dialog>
+
+<script>
+{
+const WL={"001":"DFT","002":"DFT","003":"DFBT","004":"DFT","005":"T","006":"B","007":"DFT","008":"DFT","009":"B","010":"DFT","011":"DT","012":"DFT","013":"DFBT","014":"DFBT","015":"DFT","016":"DFBT","017":"DB","018":"DB","019":"DB","020":"DB","021":"DB","022":"DB","023":"DB","024":"DB","101":"DFT","102":"DFT","103":"B","104":"DFT","105":"DFT","106":"DB","107":"DFT","108":"DFT","109":"DT","110":"DFT","111":"DFT","112":"DFT","113":"DFT","114":"DFBT","115":"DB","116":"DFBT","117":"DFBT","118":"DFBT","119":"DBT","120":"DFBT","121":"DFBT","122":"DFBT","123":"DBT","124":"DFBT","125":"DFT","126":"DFB","127":"DFT","128":"DFBT","129":"DFT","130":"DT","131":"DFT","132":"DFBT","202":"DFT","203":"DFT","204":"DBT","205":"DT","206":"DBT","207":"DBT","208":"DFT","209":"DFT","210":"DFT","211":"DFBT","212":"DFBT","213":"DFBT","215":"DB","216":"DB","217":"DB","230":"DFBT","231":"DFBT","232":"DBT","233":"DBT","471":"DFBT","472":"DFBT","474":"DFBT","476":"DBT","477":"DFBT","478":"DFBT","481":"DFBT","482":"DFBT","483":"DFBT","484":"DFBT","485":"DBT","486":"DFBT","487":"DFBT","488":"DFBT","701":"DB","702":"DB","703":"DB","704":"DBT","705":"DBT","706":"DB","707":"DB","708":"DB","711":"DB","712":"DB","713":"DB","714":"DT","715":"DBT","716":"DB","717":"D","718":"DB","721":"DB","722":"DB","723":"DB","724":"DBT","725":"DBT","726":"DB","727":"DBT"};
+const DEFAULT_PLAN={"fileName":"Belegungsplan 07.–14.12.2026 (Screenshots)","from":"2026-12-07","to":"2026-12-14","bookings":[{"z":"005","a":null,"d":"2026-12-08"},{"z":"005","a":"2026-12-08","d":"2026-12-09"},{"z":"005","a":"2026-12-10","d":null},{"z":"007","a":null,"d":"2026-12-08"},{"z":"007","a":"2026-12-08","d":"2026-12-10"},{"z":"007","a":"2026-12-10","d":"2026-12-11"},{"z":"007","a":"2026-12-11","d":"2026-12-13"},{"z":"007","a":"2026-12-13","d":"2026-12-14"},{"z":"007","a":"2026-12-14","d":null},{"z":"008","a":null,"d":"2026-12-13"},{"z":"008","a":"2026-12-13","d":null},{"z":"010","a":null,"d":"2026-12-09"},{"z":"010","a":"2026-12-09","d":"2026-12-10"},{"z":"010","a":"2026-12-10","d":"2026-12-12"},{"z":"010","a":"2026-12-12","d":"2026-12-13"},{"z":"010","a":"2026-12-13","d":null},{"z":"011","a":null,"d":"2026-12-09"},{"z":"011","a":"2026-12-09","d":"2026-12-11"},{"z":"011","a":"2026-12-11","d":"2026-12-13"},{"z":"011","a":"2026-12-13","d":null},{"z":"105","a":null,"d":"2026-12-08"},{"z":"105","a":"2026-12-08","d":"2026-12-09"},{"z":"105","a":"2026-12-09","d":"2026-12-10"},{"z":"105","a":"2026-12-10","d":"2026-12-14"},{"z":"105","a":"2026-12-14","d":null},{"z":"107","a":null,"d":"2026-12-07"},{"z":"107","a":"2026-12-07","d":"2026-12-08"},{"z":"107","a":"2026-12-08","d":null},{"z":"108","a":null,"d":"2026-12-08"},{"z":"108","a":"2026-12-08","d":"2026-12-11"},{"z":"108","a":"2026-12-12","d":"2026-12-13"},{"z":"108","a":"2026-12-13","d":null},{"z":"110","a":null,"d":"2026-12-09"},{"z":"110","a":"2026-12-09","d":"2026-12-13"},{"z":"110","a":"2026-12-14","d":null},{"z":"111","a":null,"d":"2026-12-11"},{"z":"111","a":"2026-12-11","d":"2026-12-14"},{"z":"111","a":"2026-12-14","d":null},{"z":"112","a":null,"d":"2026-12-13"},{"z":"112","a":"2026-12-13","d":null},{"z":"113","a":null,"d":"2026-12-09"},{"z":"113","a":"2026-12-09","d":"2026-12-10"},{"z":"113","a":"2026-12-10","d":"2026-12-11"},{"z":"113","a":"2026-12-13","d":null},{"z":"204","a":null,"d":null},{"z":"205","a":null,"d":"2026-12-07"},{"z":"205","a":"2026-12-07","d":"2026-12-12"},{"z":"205","a":"2026-12-12","d":"2026-12-13"},{"z":"205","a":"2026-12-13","d":null},{"z":"206","a":null,"d":"2026-12-07"},{"z":"206","a":"2026-12-07","d":"2026-12-12"},{"z":"206","a":"2026-12-12","d":"2026-12-14"},{"z":"206","a":"2026-12-14","d":null},{"z":"207","a":null,"d":"2026-12-11"},{"z":"207","a":"2026-12-11","d":"2026-12-13"},{"z":"207","a":"2026-12-13","d":null},{"z":"208","a":null,"d":"2026-12-11"},{"z":"208","a":"2026-12-11","d":"2026-12-13"},{"z":"208","a":"2026-12-13","d":null},{"z":"014","a":null,"d":"2026-12-10"},{"z":"014","a":"2026-12-10","d":"2026-12-13"},{"z":"014","a":"2026-12-14","d":null},{"z":"016","a":null,"d":"2026-12-09"},{"z":"016","a":"2026-12-09","d":"2026-12-10"},{"z":"016","a":"2026-12-10","d":"2026-12-14"},{"z":"016","a":"2026-12-14","d":null},{"z":"121","a":null,"d":"2026-12-08"},{"z":"121","a":"2026-12-08","d":"2026-12-09"},{"z":"121","a":"2026-12-09","d":"2026-12-11"},{"z":"121","a":"2026-12-11","d":"2026-12-14"},{"z":"121","a":"2026-12-14","d":null},{"z":"122","a":null,"d":"2026-12-08"},{"z":"122","a":"2026-12-08","d":"2026-12-11"},{"z":"122","a":"2026-12-11","d":"2026-12-13"},{"z":"122","a":"2026-12-13","d":null},{"z":"209","a":null,"d":"2026-12-09"},{"z":"209","a":"2026-12-09","d":"2026-12-10"},{"z":"209","a":"2026-12-10","d":"2026-12-11"},{"z":"209","a":"2026-12-11","d":"2026-12-13"},{"z":"209","a":"2026-12-13","d":null},{"z":"213","a":null,"d":"2026-12-13"},{"z":"213","a":"2026-12-13","d":null},{"z":"017","a":null,"d":"2026-12-07"},{"z":"017","a":"2026-12-07","d":"2026-12-09"},{"z":"017","a":"2026-12-09","d":"2026-12-10"},{"z":"017","a":"2026-12-10","d":"2026-12-11"},{"z":"017","a":"2026-12-11","d":"2026-12-12"},{"z":"017","a":"2026-12-12","d":"2026-12-13"},{"z":"017","a":"2026-12-13","d":"2026-12-14"},{"z":"017","a":"2026-12-14","d":null},{"z":"019","a":null,"d":"2026-12-10"},{"z":"019","a":"2026-12-10","d":"2026-12-11"},{"z":"019","a":"2026-12-11","d":"2026-12-13"},{"z":"019","a":"2026-12-13","d":"2026-12-14"},{"z":"021","a":null,"d":"2026-12-13"},{"z":"021","a":"2026-12-13","d":null},{"z":"023","a":null,"d":"2026-12-08"},{"z":"023","a":"2026-12-08","d":"2026-12-11"},{"z":"023","a":"2026-12-11","d":null},{"z":"124","a":null,"d":"2026-12-08"},{"z":"124","a":"2026-12-08","d":"2026-12-11"},{"z":"124","a":"2026-12-12","d":"2026-12-13"},{"z":"124","a":"2026-12-13","d":null},{"z":"126","a":null,"d":"2026-12-07"},{"z":"126","a":"2026-12-07","d":"2026-12-10"},{"z":"126","a":"2026-12-10","d":"2026-12-11"},{"z":"126","a":"2026-12-12","d":"2026-12-13"},{"z":"126","a":"2026-12-13","d":null},{"z":"128","a":null,"d":"2026-12-10"},{"z":"128","a":"2026-12-10","d":"2026-12-11"},{"z":"128","a":"2026-12-11","d":"2026-12-13"},{"z":"128","a":"2026-12-13","d":"2026-12-14"},{"z":"128","a":"2026-12-14","d":null},{"z":"130","a":null,"d":"2026-12-10"},{"z":"130","a":"2026-12-10","d":"2026-12-11"},{"z":"130","a":"2026-12-11","d":"2026-12-13"},{"z":"130","a":"2026-12-14","d":null},{"z":"217","a":null,"d":"2026-12-09"},{"z":"217","a":"2026-12-10","d":"2026-12-11"},{"z":"217","a":"2026-12-12","d":"2026-12-14"},{"z":"217","a":"2026-12-14","d":null},{"z":"230","a":null,"d":"2026-12-10"},{"z":"230","a":"2026-12-10","d":"2026-12-13"},{"z":"230","a":"2026-12-13","d":null},{"z":"004","a":null,"d":"2026-12-08"},{"z":"004","a":"2026-12-08","d":"2026-12-11"},{"z":"004","a":"2026-12-11","d":"2026-12-12"},{"z":"004","a":"2026-12-12","d":"2026-12-13"},{"z":"004","a":"2026-12-13","d":null},{"z":"104","a":null,"d":"2026-12-10"},{"z":"104","a":"2026-12-10","d":"2026-12-11"},{"z":"104","a":"2026-12-11","d":"2026-12-12"},{"z":"104","a":"2026-12-12","d":"2026-12-13"},{"z":"104","a":"2026-12-13","d":null},{"z":"115","a":null,"d":"2026-12-07"},{"z":"115","a":"2026-12-07","d":"2026-12-10"},{"z":"115","a":"2026-12-10","d":"2026-12-11"},{"z":"115","a":"2026-12-12","d":null},{"z":"003","a":null,"d":"2026-12-09"},{"z":"003","a":"2026-12-09","d":"2026-12-11"},{"z":"003","a":"2026-12-11","d":"2026-12-12"},{"z":"003","a":"2026-12-12","d":"2026-12-14"},{"z":"003","a":"2026-12-14","d":null},{"z":"006","a":null,"d":"2026-12-07"},{"z":"006","a":"2026-12-07","d":"2026-12-10"},{"z":"006","a":"2026-12-10","d":"2026-12-11"},{"z":"006","a":"2026-12-11","d":"2026-12-13"},{"z":"006","a":"2026-12-13","d":"2026-12-14"},{"z":"006","a":"2026-12-14","d":null},{"z":"009","a":null,"d":"2026-12-11"},{"z":"009","a":"2026-12-11","d":"2026-12-13"},{"z":"009","a":"2026-12-13","d":null},{"z":"018","a":null,"d":"2026-12-07"},{"z":"018","a":"2026-12-07","d":null},{"z":"020","a":null,"d":"2026-12-08"},{"z":"020","a":"2026-12-08","d":"2026-12-11"},{"z":"020","a":"2026-12-11","d":"2026-12-13"},{"z":"020","a":"2026-12-13","d":null},{"z":"022","a":null,"d":"2026-12-08"},{"z":"022","a":"2026-12-08","d":"2026-12-10"},{"z":"022","a":"2026-12-11","d":"2026-12-13"},{"z":"022","a":"2026-12-13","d":null},{"z":"024","a":null,"d":"2026-12-11"},{"z":"024","a":"2026-12-11","d":"2026-12-13"},{"z":"024","a":"2026-12-13","d":null},{"z":"103","a":null,"d":"2026-12-08"},{"z":"103","a":"2026-12-08","d":"2026-12-09"},{"z":"103","a":"2026-12-09","d":"2026-12-13"},{"z":"106","a":null,"d":"2026-12-08"},{"z":"106","a":"2026-12-08","d":"2026-12-09"},{"z":"106","a":"2026-12-09","d":"2026-12-13"},{"z":"106","a":"2026-12-13","d":null},{"z":"109","a":null,"d":"2026-12-07"},{"z":"109","a":"2026-12-07","d":"2026-12-10"},{"z":"109","a":"2026-12-10","d":"2026-12-11"},{"z":"109","a":"2026-12-11","d":"2026-12-13"},{"z":"109","a":"2026-12-14","d":null},{"z":"125","a":null,"d":"2026-12-11"},{"z":"125","a":"2026-12-11","d":"2026-12-13"},{"z":"125","a":"2026-12-13","d":null},{"z":"127","a":null,"d":"2026-12-10"},{"z":"127","a":"2026-12-10","d":"2026-12-12"},{"z":"127","a":"2026-12-12","d":null},{"z":"129","a":null,"d":"2026-12-10"},{"z":"129","a":"2026-12-10","d":"2026-12-11"},{"z":"129","a":"2026-12-12","d":"2026-12-14"},{"z":"129","a":"2026-12-14","d":null},{"z":"131","a":null,"d":"2026-12-10"},{"z":"131","a":"2026-12-10","d":"2026-12-13"},{"z":"131","a":"2026-12-13","d":null},{"z":"701","a":null,"d":"2026-12-08"},{"z":"701","a":"2026-12-08","d":"2026-12-10"},{"z":"701","a":"2026-12-10","d":"2026-12-11"},{"z":"701","a":"2026-12-11","d":"2026-12-13"},{"z":"701","a":"2026-12-13","d":null},{"z":"702","a":"2026-12-08","d":"2026-12-09"},{"z":"702","a":"2026-12-10","d":"2026-12-13"},{"z":"702","a":"2026-12-13","d":null},{"z":"703","a":null,"d":"2026-12-08"},{"z":"703","a":"2026-12-08","d":"2026-12-10"},{"z":"703","a":"2026-12-10","d":"2026-12-11"},{"z":"703","a":"2026-12-11","d":"2026-12-13"},{"z":"703","a":"2026-12-13","d":null},{"z":"706","a":null,"d":"2026-12-07"},{"z":"706","a":"2026-12-07","d":"2026-12-10"},{"z":"706","a":"2026-12-10","d":"2026-12-11"},{"z":"706","a":"2026-12-11","d":"2026-12-13"},{"z":"706","a":"2026-12-14","d":null},{"z":"707","a":null,"d":"2026-12-09"},{"z":"707","a":"2026-12-09","d":"2026-12-10"},{"z":"707","a":"2026-12-10","d":"2026-12-11"},{"z":"707","a":"2026-12-11","d":"2026-12-13"},{"z":"707","a":"2026-12-13","d":null},{"z":"708","a":null,"d":"2026-12-09"},{"z":"708","a":"2026-12-09","d":"2026-12-10"},{"z":"708","a":"2026-12-10","d":"2026-12-14"},{"z":"708","a":"2026-12-14","d":null},{"z":"711","a":null,"d":"2026-12-10"},{"z":"711","a":"2026-12-10","d":"2026-12-12"},{"z":"711","a":"2026-12-12","d":"2026-12-14"},{"z":"711","a":"2026-12-14","d":null},{"z":"712","a":null,"d":"2026-12-07"},{"z":"712","a":"2026-12-07","d":"2026-12-10"},{"z":"712","a":"2026-12-10","d":"2026-12-12"},{"z":"712","a":"2026-12-12","d":"2026-12-13"},{"z":"712","a":"2026-12-13","d":"2026-12-14"},{"z":"713","a":null,"d":"2026-12-08"},{"z":"713","a":"2026-12-08","d":"2026-12-09"},{"z":"713","a":"2026-12-09","d":"2026-12-10"},{"z":"713","a":"2026-12-10","d":"2026-12-11"},{"z":"713","a":"2026-12-11","d":"2026-12-14"},{"z":"716","a":null,"d":"2026-12-07"},{"z":"716","a":"2026-12-07","d":"2026-12-10"},{"z":"716","a":"2026-12-10","d":"2026-12-11"},{"z":"716","a":"2026-12-11","d":"2026-12-13"},{"z":"716","a":"2026-12-14","d":null},{"z":"717","a":null,"d":"2026-12-07"},{"z":"717","a":"2026-12-07","d":"2026-12-10"},{"z":"717","a":"2026-12-10","d":"2026-12-11"},{"z":"717","a":"2026-12-11","d":"2026-12-13"},{"z":"717","a":"2026-12-13","d":null},{"z":"718","a":null,"d":"2026-12-08"},{"z":"718","a":"2026-12-08","d":"2026-12-09"},{"z":"718","a":"2026-12-09","d":"2026-12-10"},{"z":"721","a":null,"d":"2026-12-07"},{"z":"721","a":"2026-12-07","d":"2026-12-11"},{"z":"721","a":"2026-12-11","d":"2026-12-13"},{"z":"721","a":"2026-12-13","d":null},{"z":"722","a":null,"d":"2026-12-08"},{"z":"722","a":"2026-12-08","d":"2026-12-10"},{"z":"722","a":"2026-12-10","d":"2026-12-13"},{"z":"722","a":"2026-12-13","d":null},{"z":"723","a":null,"d":"2026-12-08"},{"z":"723","a":"2026-12-09","d":"2026-12-11"},{"z":"723","a":"2026-12-11","d":"2026-12-13"},{"z":"723","a":"2026-12-14","d":null},{"z":"726","a":null,"d":"2026-12-09"},{"z":"726","a":"2026-12-09","d":"2026-12-10"},{"z":"726","a":"2026-12-10","d":"2026-12-11"},{"z":"726","a":"2026-12-12","d":"2026-12-14"},{"z":"726","a":"2026-12-14","d":null},{"z":"731","a":null,"d":"2026-12-09"},{"z":"731","a":"2026-12-09","d":"2026-12-10"},{"z":"731","a":"2026-12-10","d":"2026-12-11"},{"z":"731","a":"2026-12-13","d":null},{"z":"732","a":null,"d":"2026-12-09"},{"z":"732","a":"2026-12-12","d":null},{"z":"733","a":null,"d":"2026-12-07"},{"z":"733","a":"2026-12-07","d":"2026-12-10"},{"z":"733","a":"2026-12-10","d":"2026-12-12"},{"z":"733","a":"2026-12-12","d":null},{"z":"736","a":null,"d":"2026-12-09"},{"z":"736","a":"2026-12-10","d":"2026-12-12"},{"z":"736","a":"2026-12-12","d":null},{"z":"001","a":null,"d":"2026-12-08"},{"z":"001","a":"2026-12-08","d":"2026-12-11"},{"z":"001","a":"2026-12-11","d":"2026-12-13"},{"z":"001","a":"2026-12-13","d":null},{"z":"002","a":"2026-12-07","d":"2026-12-10"},{"z":"002","a":"2026-12-10","d":"2026-12-11"},{"z":"002","a":"2026-12-11","d":"2026-12-13"},{"z":"002","a":"2026-12-13","d":null},{"z":"101","a":null,"d":"2026-12-07"},{"z":"101","a":"2026-12-07","d":"2026-12-08"},{"z":"101","a":"2026-12-08","d":"2026-12-11"},{"z":"101","a":"2026-12-11","d":"2026-12-13"},{"z":"101","a":"2026-12-13","d":null},{"z":"102","a":"2026-12-07","d":"2026-12-09"},{"z":"102","a":"2026-12-09","d":"2026-12-10"},{"z":"102","a":"2026-12-11","d":"2026-12-13"},{"z":"102","a":"2026-12-13","d":null},{"z":"120","a":null,"d":"2026-12-09"},{"z":"120","a":"2026-12-09","d":"2026-12-11"},{"z":"120","a":"2026-12-11","d":"2026-12-13"},{"z":"120","a":"2026-12-13","d":null},{"z":"119","a":null,"d":"2026-12-09"},{"z":"119","a":"2026-12-09","d":"2026-12-10"},{"z":"119","a":"2026-12-10","d":"2026-12-11"},{"z":"119","a":"2026-12-11","d":"2026-12-12"},{"z":"119","a":"2026-12-13","d":null},{"z":"118","a":"2026-12-07","d":"2026-12-10"},{"z":"118","a":"2026-12-10","d":"2026-12-11"},{"z":"118","a":"2026-12-11","d":"2026-12-12"},{"z":"118","a":"2026-12-12","d":"2026-12-13"},{"z":"118","a":"2026-12-13","d":null},{"z":"117","a":null,"d":"2026-12-09"},{"z":"117","a":"2026-12-09","d":"2026-12-10"},{"z":"117","a":"2026-12-10","d":"2026-12-13"},{"z":"117","a":"2026-12-13","d":null},{"z":"116","a":null,"d":"2026-12-07"},{"z":"116","a":"2026-12-07","d":"2026-12-10"},{"z":"116","a":"2026-12-10","d":"2026-12-13"},{"z":"116","a":"2026-12-14","d":null},{"z":"123","a":"2026-12-07","d":"2026-12-08"},{"z":"123","a":"2026-12-08","d":"2026-12-11"},{"z":"123","a":"2026-12-13","d":null},{"z":"015","a":null,"d":"2026-12-08"},{"z":"015","a":"2026-12-08","d":"2026-12-10"},{"z":"015","a":"2026-12-11","d":"2026-12-13"},{"z":"015","a":"2026-12-14","d":null},{"z":"132","a":null,"d":"2026-12-09"},{"z":"132","a":"2026-12-09","d":"2026-12-12"},{"z":"132","a":"2026-12-12","d":null},{"z":"210","a":null,"d":"2026-12-08"},{"z":"210","a":"2026-12-08","d":"2026-12-10"},{"z":"210","a":"2026-12-10","d":"2026-12-14"},{"z":"210","a":"2026-12-14","d":null},{"z":"211","a":null,"d":"2026-12-07"},{"z":"211","a":"2026-12-07","d":"2026-12-09"},{"z":"211","a":"2026-12-09","d":"2026-12-10"},{"z":"211","a":"2026-12-10","d":null},{"z":"212","a":null,"d":"2026-12-11"},{"z":"212","a":"2026-12-13","d":null},{"z":"215","a":null,"d":"2026-12-10"},{"z":"215","a":"2026-12-10","d":"2026-12-12"},{"z":"215","a":"2026-12-13","d":null},{"z":"216","a":"2026-12-07","d":"2026-12-12"},{"z":"232","a":null,"d":"2026-12-07"},{"z":"232","a":"2026-12-07","d":"2026-12-09"},{"z":"232","a":"2026-12-09","d":"2026-12-12"},{"z":"232","a":"2026-12-12","d":"2026-12-14"},{"z":"232","a":"2026-12-14","d":null},{"z":"233","a":null,"d":"2026-12-12"},{"z":"233","a":"2026-12-13","d":null},{"z":"012","a":"2026-12-07","d":"2026-12-09"},{"z":"012","a":"2026-12-10","d":"2026-12-13"},{"z":"012","a":"2026-12-13","d":null},{"z":"013","a":null,"d":"2026-12-12"},{"z":"013","a":"2026-12-13","d":null},{"z":"114","a":"2026-12-09","d":"2026-12-14"},{"z":"114","a":"2026-12-14","d":null},{"z":"201","a":null,"d":"2026-12-08"},{"z":"201","a":"2026-12-08","d":"2026-12-11"},{"z":"201","a":"2026-12-11","d":"2026-12-13"},{"z":"202","a":null,"d":"2026-12-10"},{"z":"202","a":"2026-12-10","d":"2026-12-13"},{"z":"203","a":null,"d":"2026-12-09"},{"z":"203","a":"2026-12-09","d":"2026-12-11"},{"z":"704","a":null,"d":"2026-12-10"},{"z":"704","a":"2026-12-11","d":"2026-12-13"},{"z":"704","a":"2026-12-13","d":null},{"z":"705","a":null,"d":"2026-12-12"},{"z":"705","a":"2026-12-13","d":null},{"z":"714","a":null,"d":"2026-12-08"},{"z":"714","a":"2026-12-09","d":"2026-12-11"},{"z":"714","a":"2026-12-11","d":"2026-12-13"},{"z":"714","a":"2026-12-13","d":null},{"z":"715","a":null,"d":"2026-12-07"},{"z":"715","a":"2026-12-07","d":"2026-12-08"},{"z":"715","a":"2026-12-10","d":"2026-12-13"},{"z":"724","a":null,"d":"2026-12-13"},{"z":"725","a":"2026-12-11","d":"2026-12-13"},{"z":"734","a":"2026-12-07","d":"2026-12-14"},{"z":"735","a":null,"d":"2026-12-07"},{"z":"735","a":"2026-12-07","d":"2026-12-10"},{"z":"735","a":"2026-12-10","d":"2026-12-12"},{"z":"214","a":null,"d":"2026-12-10"},{"z":"214","a":"2026-12-10","d":null},{"z":"231","a":"2026-12-13","d":null},{"z":"727","a":"2026-12-12","d":null},{"z":"737","a":null,"d":"2026-12-07"},{"z":"471","a":null,"d":"2026-12-07"},{"z":"471","a":"2026-12-08","d":"2026-12-13"},{"z":"472","a":null,"d":null},{"z":"474","a":"2026-12-07","d":"2026-12-11"},{"z":"474","a":"2026-12-12","d":null},{"z":"476","a":"2026-12-07","d":"2026-12-14"},{"z":"476","a":"2026-12-14","d":null},{"z":"478","a":null,"d":"2026-12-11"},{"z":"478","a":"2026-12-11","d":"2026-12-14"},{"z":"478","a":"2026-12-14","d":null},{"z":"477","a":"2026-12-08","d":"2026-12-14"},{"z":"481","a":null,"d":"2026-12-10"},{"z":"481","a":"2026-12-10","d":"2026-12-11"},{"z":"481","a":"2026-12-11","d":"2026-12-13"},{"z":"481","a":"2026-12-13","d":null},{"z":"482","a":null,"d":"2026-12-11"},{"z":"482","a":"2026-12-11","d":null},{"z":"483","a":null,"d":"2026-12-10"},{"z":"483","a":"2026-12-10","d":"2026-12-13"},{"z":"484","a":null,"d":"2026-12-09"},{"z":"484","a":"2026-12-09","d":"2026-12-13"},{"z":"484","a":"2026-12-14","d":null},{"z":"485","a":null,"d":"2026-12-07"},{"z":"485","a":"2026-12-08","d":"2026-12-09"},{"z":"485","a":"2026-12-10","d":"2026-12-11"},{"z":"485","a":"2026-12-11","d":"2026-12-13"},{"z":"486","a":null,"d":"2026-12-10"},{"z":"486","a":"2026-12-13","d":null},{"z":"487","a":null,"d":"2026-12-11"},{"z":"487","a":"2026-12-11","d":"2026-12-12"},{"z":"487","a":"2026-12-12","d":null},{"z":"488","a":null,"d":"2026-12-11"},{"z":"488","a":"2026-12-11","d":"2026-12-13"},{"z":"488","a":"2026-12-14","d":null}]};
+const TN={D:'Dusche',F:'Fugen',B:'Badboden',T:'Duschtüren / Ecken'};
+const ROOMS=Object.keys(WL).sort();
+const API='/api/state';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('pul_'+k);localStorage.setItem('pul_'+k,v)}catch(e){return null}};
+const lsJ=(k,d)=>{try{const v=ls(k);return v?JSON.parse(v):d}catch(e){return d}};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
+const fd=(s,o)=>P(s).toLocaleDateString('de-DE',o||{day:'2-digit',month:'2-digit'});
+const wd=s=>P(s).toLocaleDateString('de-DE',{weekday:'short'});
+const tm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
+
+/* Zustand: serverRooms = letzter Stand vom Server, queue = eigene, noch nicht gesendete Änderungen */
+let mode='?',serverRooms=lsJ('rooms',{}),queue=lsJ('queue',[]),rooms={},plan=null,pending=null,noteZ=null,afterWho=null,code=ls('code')||'',flushing=false;
+const S={view:'plan',start:today(),auto:true,day:0,q:'',f:'offen',who:ls('who')||''};
+function autoStart(){if(!S.auto)return;const t=today();S.start=plan&&plan.from&&t<plan.from?plan.from:t}
+
+/* ---------- Zimmerstatus ---------- */
+const due=z=>WL[z].split('');
+const dT=(z,t)=>rooms[z]&&rooms[z].t&&rooms[z].t[t];
+const nDone=z=>due(z).filter(t=>dT(z,t)).length;
+const full=z=>nDone(z)===due(z).length;
+const doneDay=z=>full(z)&&rooms[z].doneAt?iso(new Date(rooms[z].doneAt)):null;
+
+function setPlan(p){
+  if(!p||!Array.isArray(p.bookings)){plan=null;return}
+  const idx={};let mn=null,mx=null;
+  p.bookings.forEach(b=>{(idx[b.z]=idx[b.z]||[]).push(b);if(b.a&&(!mn||b.a<mn))mn=b.a;if(b.d&&(!mx||b.d>mx))mx=b.d});
+  plan={...p,idx,from:p.from||mn,to:p.to||mx};
+}
+function status(z,D){
+  if(!plan)return{k:'?'};
+  if((plan.from&&D<plan.from)||(plan.to&&D>plan.to))return{k:'?'};
+  const bs=plan.idx[z]||[],prev=add(D,-1);
+  const cov=(b,n)=>(!b.a||b.a<=n)&&(!b.d||b.d>n);
+  const dep=bs.some(b=>b.d===D),arr=bs.some(b=>b.a===D);
+  if(dep)return{k:'ab',arr};
+  if(bs.some(b=>cov(b,prev)))return{k:'bleib'};
+  return{k:'frei',arr,gone:bs.some(b=>b.d===prev)};
+}
+
+/* ---------- Speichern & Abgleich ---------- */
+function applyOp(room,op){
+  const r=room?JSON.parse(JSON.stringify(room)):{};r.t=r.t||{};
+  if(op.type==='task'){if(op.val)r.t[op.t]={at:op.at,by:op.by};else delete r.t[op.t];
+    const all=op.due.split('').every(k=>r.t[k]);r.doneAt=all?(r.doneAt||op.at):null}
+  else if(op.type==='note'){r.note=op.note;r.noteBy=op.by;r.noteAt=op.at}
+  return r;
+}
+function rebuild(){rooms={...serverRooms};queue.forEach(op=>{if(op.z)rooms[op.z]=applyOp(rooms[op.z],op)})}
+function persist(){ls('rooms',JSON.stringify(serverRooms));ls('queue',JSON.stringify(queue))}
+async function api(method,body){
+  const r=await fetch(API,{method,cache:'no-store',headers:{'content-type':'application/json',...(code?{'x-team-code':code}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){askCode();throw{c:'code'}}
+  if(r.status===404||!(r.headers.get('content-type')||'').includes('json'))throw{c:'nofn'};
+  if(!r.ok)throw{c:'http',s:r.status};
+  return r.json();
+}
+function setMode(m,e){
+  mode=m;
+  if(m==='shared')conn('');
+  else if(m==='local'){rebuild();serverRooms={...rooms};queue=[];persist();$('#sync').textContent='Nur dieses Gerät';conn('Gemeinsame Speicherung ist auf dieser Seite nicht aktiv – Häkchen bleiben nur auf diesem Gerät. (Siehe Anleitung: Netlify-Funktion fehlt.)')}
+  else if(m==='offline')conn('Keine Verbindung – Häkchen sind auf dem Handy gespeichert und werden automatisch nachgetragen.'+(queue.length?' Wartend: '+queue.length:''));
+}
+async function pull(){
+  if(mode==='local')return;
+  try{const s=await api('GET');serverRooms={};Object.entries(s.rooms||{}).forEach(([z,v])=>{if(WL[z])serverRooms[z]=v});
+    if(s.plan)setPlan(s.plan);else setPlan(lsJ('plan',DEFAULT_PLAN));
+    if(s.plan)ls('plan',JSON.stringify(s.plan));
+    setMode('shared');rebuild();persist();autoStart();render();
+    $('#sync').textContent='Stand '+tm(Date.now());
+  }catch(e){if(e.c==='nofn'){setMode('local');return}if(e.c!=='code')setMode('offline')}
+}
+async function flush(){
+  if(mode==='local'||flushing||!queue.length)return;flushing=true;
+  try{while(queue.length){const op=queue[0];const res=await api('POST',op);
+      if(op.type==='plan'){}else if(res&&res.room)serverRooms[op.z]=res.room;
+      queue.shift();persist()}
+    if(mode!=='shared')setMode('shared');
+  }catch(e){if(e.c==='nofn'){setMode('local')}else if(e.c==='http'&&e.s===400){queue.shift();persist()}else if(e.c!=='code')setMode('offline')}
+  flushing=false;rebuild();render();
+}
+function send(op){
+  if(mode==='local'){if(op.z){serverRooms[op.z]=applyOp(serverRooms[op.z],op)}persist();rebuild();render();return}
+  queue.push(op);persist();rebuild();render();flush();
+}
+function toggle(z,t){
+  if(!S.who){afterWho=()=>toggle(z,t);openWho();return}
+  const was=full(z),on=!dT(z,t);
+  send({type:'task',z,t,due:WL[z],val:on,at:new Date().toISOString(),by:S.who});
+  if(full(z)&&!was)toast('Zimmer '+z+' komplett fertig ✓');
+}
+
+/* ---------- Darstellung ---------- */
+function card(z,st){
+  const n=nDone(z),m=due(z).length,cls=st&&st.k==='frei'?' dn8':st&&st.k==='ab'?' dn11':'';
+  const meta=[];
+  if(st){if(st.k==='frei')meta.push(st.gone?'gestern abgereist':'leer');
+    if(st.k==='ab')meta.push('Abreise');
+    if(st.arr)meta.push('<em>Anreise heute – bis 15:00 fertig</em>');
+    if(st.k==='bleib')meta.push('belegt (Bleiber)')}
+  const r=rooms[z]||{};
+  const tasks=due(z).map(t=>{const x=dT(z,t);return`<button type="button" class="task${x?' on':''}" data-z="${z}" data-t="${t}" aria-pressed="${!!x}"><i></i><span>${TN[t]}${x?`<small>${esc(x.by)} · ${dt(x.at)} ${tm(x.at)}</small>`:''}</span></button>`}).join('');
+  return`<article class="room${cls}${n===m?' fin':''}"><div class="rh"><b class="no">${z}</b><span class="meta">${meta.join(' · ')}</span><span class="cnt">${n}/${m}</span></div><div class="tk">${tasks}</div>
+  <div class="nrow">${r.note?`<p class="note">${esc(r.note)}</p>`:''}<button type="button" class="nb" data-note="${z}">${r.note?'Ändern':'+ Anmerkung'}</button></div></article>`;
+}
+function dayData(D){
+  const g={frei:[],ab:[],bleib:[],q:[],done:[]};
+  ROOMS.forEach(z=>{if(full(z)){if(doneDay(z)===D)g.done.push(z);return}
+    const s=status(z,D);(s.k==='?'?g.q:g[s.k]).push(z)});
+  return g;
+}
+function renderPlan(){
+  const pb=$('#planBar');
+  if(plan)pb.innerHTML=`<p><b>Belegungsplan:</b> ${esc(plan.fileName||'Plan')}<br>gilt ${plan.from?fd(plan.from):'?'} – ${plan.to?fd(plan.to):'?'}${plan.uploadedAt?' · hochgeladen '+dt(plan.uploadedAt)+' '+tm(plan.uploadedAt):''}${plan.by?' ('+esc(plan.by)+')':''}</p><button type="button" class="btn y" data-up>Neuen Plan hochladen</button>`;
+  else pb.innerHTML=`<p><b>Noch kein Belegungsplan.</b> Ohne Plan sind die Zeitfenster unbekannt.</p><button type="button" class="btn y" data-up>Plan hochladen</button>`;
+  $('#start').value=S.start;
+  const ds=[0,1,2].map(i=>add(S.start,i));
+  $('#days').innerHTML=ds.map((D,i)=>{const g=dayData(D),n=g.frei.length+g.ab.length+(plan?0:g.q.length);
+    return`<button type="button" role="tab" data-d="${i}" class="${i===S.day?'on':''}" aria-selected="${i===S.day}"><span class="dn">${wd(D)} ${fd(D)}</span><small>${plan&&g.q.length===ROOMS.length-g.done.length?'kein Plan':n+' Zimmer'}</small></button>`}).join('');
+  const D=ds[S.day],g=dayData(D),isT=D===today();let h='';
+  const sec=(arr,w,wc,title,txt)=>arr.length?`<div class="grp"><span class="w ${wc}">${w}</span><h2>${title} · ${arr.length}</h2><p>${txt}</p></div>`+arr.map(z=>card(z,status(z,D))).join(''):'';
+  if(plan&&g.q.length&&!g.frei.length&&!g.ab.length&&!g.bleib.length)h+=`<div class="empty"><h2>Plan deckt ${fd(D)} nicht ab</h2><p>Der Plan gilt ${plan.from?fd(plan.from):'?'} – ${plan.to?fd(plan.to):'?'}. Bitte aktuellen Plan hochladen.</p><button type="button" class="btn y" data-up>Plan hochladen</button></div>`;
+  else if(!plan)h+=sec(g.q,'?','w11','Offene Zimmer','Zeitfenster erst nach Upload des Belegungsplans bekannt.');
+  else{
+    h+=sec(g.frei,'ab 08:00','w8','Sofort frei','Am Vortag abgereist oder leer – direkt morgens starten. Rot markierte zuerst: dort reist heute ein Gast an.');
+    h+=sec(g.ab,'11:00 – 15:00','w11','Abreise-Zimmer',(isT&&new Date().getHours()<11?'Erst ab 11:00 Uhr betreten. ':'')+'Gast reist heute ab – nach Auszug bis 15:00 reinigen.');
+    if(g.bleib.length)h+=`<details><summary>Belegt (Bleiber) – an diesem Tag nicht möglich · ${g.bleib.length}</summary><div class="chips">${g.bleib.map(z=>`<span class="chip">${z} · ${due(z).length-nDone(z)} offen</span>`).join('')}</div></details>`;
+    if(g.q.length)h+=sec(g.q,'?','w11','Ohne Planangabe','');
+    if(!g.frei.length&&!g.ab.length)h+=`<div class="empty"><h2>Keine Zimmer machbar</h2><p>Alle offenen Zimmer sind an diesem Tag belegt oder schon fertig.</p></div>`;
+  }
+  if(g.done.length)h+=`<details${g.done.length<4?' open':''}><summary>An diesem Tag fertig geworden · ${g.done.length}</summary>${g.done.map(z=>card(z,null)).join('')}</details>`;
+  $('#dayBody').innerHTML=h;
+}
+function renderAll(){
+  const t=today(),q=S.q.replace(/\D/g,'');
+  const list=ROOMS.filter(z=>(!q||z.includes(q))&&(S.f==='alle'||(S.f==='fertig')===full(z)));
+  $('#allBody').innerHTML=list.length?list.map(z=>card(z,plan?status(z,t):null)).join(''):`<div class="empty"><h2>Keine Treffer</h2><p>Filter oder Suche ändern.</p></div>`;
+}
+function render(){
+  const f=ROOMS.filter(full).length,open=ROOMS.reduce((a,z)=>a+due(z).length-nDone(z),0);
+  $('#tiles').innerHTML=ROOMS.map(z=>`<span class="${full(z)?'f':nDone(z)?'p':''}"></span>`).join('');
+  $('#sum').innerHTML=`<b>${f}</b> von ${ROOMS.length} Zimmern fertig · ${open} Arbeiten offen`;
+  $('#who').textContent=S.who?'Kürzel: '+S.who:'Kürzel setzen';
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  $('#vPlan').hidden=S.view!=='plan';$('#vAll').hidden=S.view!=='all';
+  S.view==='plan'?renderPlan():renderAll();
+}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('s'),2600)}
+function conn(m){const e=$('#conn');e.textContent=m||'';e.hidden=!m}
+
+/* ---------- Texte & Export ---------- */
+function dayText(){
+  const D=add(S.start,S.day),g=dayData(D),L=z=>z+' ('+due(z).filter(t=>!dT(z,t)).map(t=>TN[t]).join(', ')+')';
+  let s='Bad-Zusatzreinigung '+wd(D)+' '+fd(D,{day:'2-digit',month:'2-digit',year:'numeric'})+'\n';
+  if(!plan)return s+'Offen: '+g.q.join(', ');
+  s+='\nAB 08:00 (frei):\n'+(g.frei.map(z=>L(z)+(status(z,D).arr?' – Anreise, bis 15:00!':'')).join('\n')||'–');
+  s+='\n\n11:00–15:00 (Abreise):\n'+(g.ab.map(L).join('\n')||'–');
+  return s;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch(e){toast('Kopieren nicht möglich')}}
+function saveFile(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function exportX(){
+  try{await load(LIB.x);
+    const aoa=[['Arbeitsliste Zusatzarbeiten Badezimmer – Pulitura, Metjendorf'],['Stand '+new Date().toLocaleString('de-DE')+' · ✓ = erledigt, ☐ = offen, – = nicht nötig'],[],['Zimmer','Dusche','Fugen','Badboden','Duschtüren / Ecken','Datum','Kürzel','Anmerkungen']];
+    ROOMS.forEach(z=>{const r=rooms[z]||{},ts=Object.values(r.t||{});
+      aoa.push([z,...'DFBT'.split('').map(t=>WL[z].includes(t)?(dT(z,t)?'✓':'☐'):'–'),full(z)&&r.doneAt?dt(r.doneAt):'',[...new Set(ts.map(x=>x.by))].join(', '),r.note||''])});
+    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:8},{wch:8},{wch:8},{wch:9},{wch:12},{wch:9},{wch:10},{wch:40}];
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Arbeitsliste');
+    saveFile('Arbeitsliste_Bad_Stand_'+today()+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  }catch(e){toast('Export nicht möglich')}
+}
+
+/* ---------- Belegungsplan lesen ---------- */
+const LIB={x:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',p:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',pw:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'};
+const loaded={};
+const load=u=>loaded[u]=loaded[u]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Bibliothek nicht ladbar – Internet prüfen'));document.head.appendChild(s)});
+function normZ(v){const m=String(v??'').match(/\d{1,4}/);return m?m[0].padStart(3,'0'):null}
+function toISO(v){
+  if(v==null||v==='')return null;
+  const s=String(v).trim();let m;
+  if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))return`${m[1]}-${m[2]}-${m[3]}`;
+  if(m=s.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})?/)){let y=m[3]?+m[3]:null;const mo=+m[2],d=+m[1];
+    if(y&&y<100)y+=2000;if(!y){const n=new Date();y=n.getFullYear();if(mo<n.getMonth()+1-5)y++;if(mo>n.getMonth()+1+6)y--}
+    if(mo<1||mo>12||d<1||d>31)return null;return`${y}-${pad(mo)}-${pad(d)}`}
+  return null;
+}
+function sheetRows(ws){
+  const X=XLSX,R=X.utils.decode_range(ws['!ref']||'A1');R.e.r=Math.min(R.e.r,R.s.r+2500);R.e.c=Math.min(R.e.c,R.s.c+150);
+  const rows=[];
+  for(let r=R.s.r;r<=R.e.r;r++){const row=[];for(let c=R.s.c;c<=R.e.c;c++){const cl=ws[X.utils.encode_cell({r,c})];let v='';
+    if(cl){if(cl.t==='n'&&cl.z&&X.SSF.is_date(cl.z)){const p=X.SSF.parse_date_code(cl.v);v=p.y+'-'+pad(p.m)+'-'+pad(p.d)}else if(cl.t==='d')v=iso(cl.v);else v=cl.w!=null?cl.w:String(cl.v)}
+    row.push(String(v).trim())}rows.push(row)}
+  return rows;
+}
+function detParse(rows){
+  for(let h=0;h<Math.min(rows.length,40);h++){
+    const r=rows[h].map(c=>String(c).toLowerCase().trim());
+    let zi=r.findIndex(c=>/^(zi(mmer)?\.?[\s-]*(nr\.?|nummer)?|room( ?no\.?)?)$/.test(c));
+    if(zi<0)zi=r.findIndex(c=>/zimmer|zi\.?-?nr|room/.test(c)&&!/art|typ|kat|type|anzahl|preis/.test(c));
+    const ai=r.findIndex(c=>/anreise|ankunft|arrival|check.?in|^von$/.test(c)),di=r.findIndex(c=>/abreise|abfahrt|departure|check.?out|^bis$/.test(c));
+    if(zi<0||ai<0||di<0)continue;
+    const out=[];let bad=0;
+    for(const row of rows.slice(h+1)){const z=normZ(row[zi]),a=toISO(row[ai]),d=toISO(row[di]);if(!z)continue;if(!a&&!d){bad++;continue}out.push({z,a,d})}
+    if(out.length&&out.length>=bad)return out;
+  }
+  return null;
+}
+async function pdfRows(f){
+  await load(LIB.p);await load(LIB.pw).catch(()=>{});
+  const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=LIB.pw;
+  const pdf=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;const rows=[];
+  for(let i=1;i<=Math.min(pdf.numPages,30);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();const lines={};
+    tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push([it.transform[4],it.str.trim()])});
+    Object.keys(lines).sort((a,b)=>b-a).forEach(y=>rows.push(lines[y].sort((a,b)=>a[0]-b[0]).map(x=>x[1])))}
+  return rows;
+}
+const NOFMT='Format nicht erkannt. Die Datei braucht Spalten „Zimmer“, „Anreise“ und „Abreise“ (eine Zeile pro Aufenthalt). Screenshots der Zeitleiste kann die Seite nicht selbst lesen – schick sie an Claude, du bekommst eine fertige CSV-Datei zum Hochladen zurück.';
+async function analyse(src){
+  const pv=$('#pv');$('#usePlan').hidden=true;pending=null;pv.innerHTML='<p class="prev">Plan wird gelesen …</p>';
+  try{
+    let bs=null;const name=src.name||'eingefügter Text';
+    if(src.text!=null)bs=detParse(src.text.split(/\r?\n/).map(l=>l.split(/\t|;/)));
+    else{const ext=name.split('.').pop().toLowerCase();
+      if(src.type&&src.type.startsWith('image/'))throw new Error(NOFMT);
+      if(ext==='pdf')bs=detParse(await pdfRows(src));
+      else{await load(LIB.x);const wb=XLSX.read(await src.arrayBuffer(),{type:'array'});
+        for(const n of wb.SheetNames){bs=detParse(sheetRows(wb.Sheets[n]));if(bs)break}}}
+    if(!bs||!bs.length)throw new Error(NOFMT);
+    const as=bs.map(b=>b.a).filter(Boolean).sort(),dd=bs.map(b=>b.d).filter(Boolean).sort();
+    pending={fileName:name,from:as[0]||null,to:dd[dd.length-1]||null,bookings:bs};
+    const old=plan;setPlan(pending);
+    const st=pending.from&&today()<pending.from?pending.from:today(),mine=new Set(bs.map(b=>b.z).filter(z=>WL[z])).size;
+    const li=[0,1,2].map(i=>{const D=add(st,i),g=dayData(D);return`<li>${wd(D)} ${fd(D)}: ${g.frei.length} ab 08:00 · ${g.ab.length} Abreise · ${g.bleib.length} belegt</li>`}).join('');
+    plan=old;
+    pv.innerHTML=`<div class="prev"><b>${bs.length} Belegungen erkannt</b> (${mine} Zimmer aus der Arbeitsliste)<br>Zeitraum ${pending.from?fd(pending.from):'?'} – ${pending.to?fd(pending.to):'?'}<ul>${li}</ul></div>`;
+    $('#usePlan').hidden=false;
+  }catch(e){pv.innerHTML=`<p class="prev err">${esc(e.message||'Fehler beim Lesen')}</p>`}
+}
+async function usePlan(){
+  if(!pending)return;const body={...pending,uploadedAt:new Date().toISOString(),by:S.who||''};
+  setPlan(body);ls('plan',JSON.stringify(body));S.auto=true;autoStart();S.day=0;$('#dlgPlan').close();render();
+  if(mode==='local'){toast('Plan übernommen (nur dieses Gerät)');return}
+  try{await api('POST',{type:'plan',data:body});toast('Plan übernommen – gilt jetzt für alle')}catch(e){toast('Plan nur lokal gespeichert – bitte später erneut hochladen')}
+}
+
+/* ---------- Dialoge & Events ---------- */
+function openWho(){$('#whoIn').value=S.who;$('#dlgWho').showModal();$('#whoIn').focus()}
+function askCode(){if(!$('#dlgCode').open){$('#codeIn').value='';$('#dlgCode').showModal()}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.matches('.task'))return toggle(b.dataset.z,b.dataset.t);
+  if(b.dataset.note){noteZ=b.dataset.note;$('#noteT').textContent='Anmerkung Zimmer '+noteZ;$('#noteIn').value=(rooms[noteZ]||{}).note||'';$('#dlgNote').showModal();return}
+  if(b.hasAttribute('data-up')){$('#pv').innerHTML='';$('#usePlan').hidden=true;$('#file').value='';$('#dlgPlan').showModal();return}
+  if(b.hasAttribute('data-close'))return b.closest('dialog').close();
+  if(b.dataset.v){S.view=b.dataset.v;render();scrollTo(0,0);return}
+  if(b.dataset.d){S.day=+b.dataset.d;render();return}
+  if(b.dataset.f){S.f=b.dataset.f;document.querySelectorAll('#flt .chip').forEach(c=>c.classList.toggle('on',c===b));render();return}
+});
+$('#who').onclick=()=>{afterWho=null;openWho()};
+$('#whoOk').onclick=()=>{const v=$('#whoIn').value.trim().toUpperCase();if(!v)return;S.who=v;ls('who',v);$('#dlgWho').close();render();if(afterWho){const f=afterWho;afterWho=null;f()}};
+$('#codeOk').onclick=()=>{code=$('#codeIn').value.trim();ls('code',code);$('#dlgCode').close();flush().then(pull)};
+$('#noteOk').onclick=()=>{const z=noteZ;$('#dlgNote').close();send({type:'note',z,note:$('#noteIn').value.trim().slice(0,1000),at:new Date().toISOString(),by:S.who||''})};
+$('#file').onchange=e=>{const f=e.target.files[0];if(f)analyse(f)};
+$('#goPaste').onclick=()=>{const t=$('#paste').value.trim();if(t)analyse({text:t,name:'eingefügter Text'})};
+$('#usePlan').onclick=usePlan;
+$('#start').onchange=e=>{if(e.target.value){S.start=e.target.value;S.auto=false;S.day=0;render()}};
+$('#today').onclick=e=>{e.preventDefault();S.auto=false;S.start=today();S.day=0;render()};
+$('#q').oninput=e=>{S.q=e.target.value;renderAll()};
+$('#copyDay').onclick=()=>copy(dayText());
+$('#copyAll').onclick=()=>copy(ROOMS.filter(z=>!full(z)).map(z=>z+': '+due(z).filter(t=>!dT(z,t)).map(t=>TN[t]).join(', ')).join('\n')||'Alles erledigt');
+$('#exp').onclick=exportX;
+$('#refresh').onclick=()=>flush().then(pull).then(()=>toast(mode==='shared'?'Aktualisiert':'Keine Verbindung'));
+
+/* ---------- Start ---------- */
+setPlan(lsJ('plan',DEFAULT_PLAN));rebuild();autoStart();render();
+flush().then(pull);
+setInterval(()=>{if(!document.hidden)flush().then(pull)},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush().then(pull)});
+addEventListener('online',()=>flush().then(pull));
+}
+</script>
+
+</body>
+</html>

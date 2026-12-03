@@ -1,10 +1,8 @@
 {
-  "name": "kleine-seerose",
-  "version": "1.0.0",
-  "description": "Buchungsverwaltung Kleine Seerose",
+  "name": "bad-zusatzreinigung",
   "private": true,
+  "type": "module",
   "dependencies": {
-    "nodemailer": "^6.9.0",
-    "imapflow": "^1.0.164"
+    "@netlify/blobs": "^11.1.12"
   }
 }
