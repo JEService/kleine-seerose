@@ -1,0 +1,53 @@
+BAD-ZUSATZREINIGUNG – Anleitung für Netlify
+============================================
+
+Inhalt des Ordners
+- public/index.html ............ die Seite fürs Handy
+- netlify/functions/state.mjs .. gemeinsamer Speicher (Netlify Blobs) – damit
+                                 alle Handys denselben Stand sehen
+- package.json, netlify.toml ... Einstellungen für Netlify
+- Belegungsplan_07-14.12.2026.csv  Beispiel / aktueller Plan zum Hochladen
+
+1) VERÖFFENTLICHEN
+   a) ZIP entpacken. Den Ordner "badreinigung" (nicht die einzelnen Dateien)
+      auf https://app.netlify.com/drop ziehen. Netlify installiert das Paket
+      aus package.json selbst.
+   b) Seite auf dem Handy öffnen. Unter der Überschrift steht dann
+      "Stand 08:12" o. Ä. = gemeinsame Speicherung läuft.
+      Steht dort "Nur dieses Gerät" / "Gemeinsame Speicherung ist nicht aktiv",
+      hat Netlify die Funktion beim Drag & Drop nicht mitgebaut. Dann so:
+        - Netlify CLI (Computer mit Node.js 22):
+            cd badreinigung
+            npm install
+            npx netlify-cli deploy --prod
+        - oder den Ordner in ein GitHub-Repository legen und in Netlify
+          "Add new project > Import from Git" wählen.
+
+2) AUFS HANDY
+   Seite im Browser öffnen > Teilen > "Zum Home-Bildschirm". Dann wirkt sie
+   wie eine App.
+
+3) OPTIONAL: TEAM-CODE (damit Fremde mit dem Link nichts abhaken können)
+   Netlify > Projekt > Project configuration > Environment variables >
+   Variable TEAM_CODE mit einem Code anlegen (z. B. pulitura24),
+   danach einmal neu veröffentlichen. Jedes Handy fragt den Code einmal ab.
+
+4) BELEGUNGSPLAN
+   Button "Neuen Plan hochladen": Excel, CSV oder PDF mit den Spalten
+   Zimmer / Anreise / Abreise (eine Zeile pro Aufenthalt). Der neue Plan
+   gilt sofort für alle Handys; Häkchen bleiben erhalten.
+   Screenshots der Zeitleiste aus dem Hotelprogramm kann die Seite nicht
+   selbst lesen – an Claude schicken, du bekommst eine CSV-Datei zurück.
+
+5) SO WIRD GEPLANT (immer 3 Tage ab heute bzw. ab Planbeginn)
+   - ab 08:00  : Zimmer, die am Vortag abgereist sind oder leer stehen
+                 (rot: heute Anreise – bis 15:00 fertig machen)
+   - 11–15 Uhr : Zimmer mit Abreise an diesem Tag
+   - belegt    : Bleiber, an dem Tag nicht möglich
+   Ein Zimmer gilt erst als fertig, wenn ALLE fälligen Arbeiten abgehakt
+   sind. Fertige Zimmer erscheinen ab dem Folgetag nicht mehr.
+
+6) AKTUALITÄT
+   Die Seite holt sich alle 20 Sekunden und beim Öffnen den neuesten Stand.
+   Ohne Netz werden Häkchen auf dem Handy gespeichert und automatisch
+   nachgetragen, sobald wieder Verbindung besteht.

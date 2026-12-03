@@ -1,15 +1,9 @@
 [build]
-  # Die App (index.html) liegt direkt im Hauptordner
-  publish = "."
-  functions = "netlify/functions"
+  publish = "public"
 
-# Live-Sync von Booking.com & Holidu: alle 30 Minuten automatisch
-[functions."sync-ical"]
-  schedule = "*/30 * * * *"
+[build.environment]
+  NODE_VERSION = "22"
 
-# Alle Pfade (außer Funktionen) auf die App leiten
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = false
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
